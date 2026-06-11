@@ -1,0 +1,190 @@
+/**
+ * Weather Header Fix - Styles
+ * 
+ * Pre-defined, safe CSS for cinematic weather headers.
+ * No dynamic CSS injection from LLM responses - all styles are hardcoded.
+ * 
+ * Architecture:
+ * - Base styles define the layout (container, bg img, overlay, content)
+ * - Data-attribute selectors ([data-style="RAIN"]) apply condition-specific
+ *   gradients and filters without needing any JS CSS injection.
+ */
+
+/* ── Base Layout ───────────────────────────────────────────────────────── */
+
+.weather-header {
+    position: relative;
+    width: 100%;
+    height: 150px;
+    overflow: hidden;
+    border-radius: 12px;
+    margin: 0 0 14px 0;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.weather-header .wh-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+    user-select: none;
+}
+
+.weather-header .wh-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.weather-header .wh-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.weather-header .wh-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    opacity: 0.95;
+    margin-bottom: 4px;
+}
+
+.weather-header .wh-condition {
+    font-weight: 600;
+}
+
+.weather-header .wh-separator {
+    opacity: 0.6;
+    font-size: 10px;
+}
+
+.weather-header .wh-time {
+    opacity: 0.85;
+}
+
+.weather-header .wh-location {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Condition-Specific Styles ─────────────────────────────────────────── */
+
+/* RAIN: Cool blue-grey tones, desaturated image */
+.weather-header[data-style="RAIN"] .wh-overlay {
+    background: linear-gradient(
+        to bottom,
+        rgba(15, 30, 45, 0.3) 0%,
+        rgba(5, 15, 25, 0.9) 100%
+    );
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+.weather-header[data-style="RAIN"] .wh-bg {
+    filter: saturate(70%) contrast(110%);
+}
+
+/* GLARE: Warm golden tones, sepia-tinged image */
+.weather-header[data-style="GLARE"] .wh-overlay {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 180, 100, 0.2) 0%,
+        rgba(0, 0, 0, 0.7) 100%
+    );
+}
+
+.weather-header[data-style="GLARE"] .wh-bg {
+    filter: sepia(30%) brightness(115%) contrast(105%);
+}
+
+/* NIGHT: Deep dark tones, high contrast dimmed image */
+.weather-header[data-style="NIGHT"] .wh-overlay {
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.2) 50%,
+        rgba(0, 0, 0, 0.95) 100%
+    );
+}
+
+.weather-header[data-style="NIGHT"] .wh-bg {
+    filter: contrast(120%) brightness(85%);
+}
+
+/* FOG: Muted grey tones, blurred desaturated image */
+.weather-header[data-style="FOG"] .wh-overlay {
+    background: linear-gradient(
+        to bottom,
+        rgba(200, 210, 220, 0.4) 0%,
+        rgba(20, 30, 40, 0.9) 100%
+    );
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.weather-header[data-style="FOG"] .wh-bg {
+    filter: grayscale(60%) contrast(80%);
+}
+
+/* ── Responsive Adjustments ────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+    .weather-header {
+        height: 120px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+    }
+
+    .weather-header .wh-content {
+        padding: 12px 16px;
+    }
+
+    .weather-header .wh-location {
+        font-size: 18px;
+    }
+
+    .weather-header .wh-meta {
+        font-size: 11px;
+    }
+}
+
+/* ── Animation ─────────────────────────────────────────────────────────── */
+
+/* Subtle fade-in when header is first rendered */
+.weather-header {
+    animation: wh-fade-in 0.4s ease-out;
+}
+
+@keyframes wh-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

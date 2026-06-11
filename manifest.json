@@ -1,0 +1,9 @@
+{
+    "name": "Weather Header Fix",
+    "version": "1.0.0",
+    "description": "Parses weather header blocks from LLM responses and renders cinematic weather headers without CSS parsing errors. Lightweight replacement for LumiverseHelper's weather processing.",
+    "author": "Weather Header Fix",
+    "homepage": "",
+    "css": "style.css",
+    "js": "index.js"
+}
